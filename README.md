@@ -1,6 +1,6 @@
 # Real IMAX or LieMAX
 
-Live at https://imax.yilmazk.com/ once GitHub Pages is on.
+Live at https://imax.yilmazk.com/
 
 A world map of IMAX theaters that says which ones show the full tall 1.43 picture. Plain HTML, CSS and JavaScript, no build step. Serve the folder with any static server, for example `python3 -m http.server`.
 
@@ -17,7 +17,7 @@ A world map of IMAX theaters that says which ones show the full tall 1.43 pictur
 ## Credits
 
 - Theater data: [r-imax/imaxguide](https://github.com/r-imax/imaxguide), MIT License, Copyright (c) 2024-2026 Anthony Lavado and imaxguide contributors. Changes: 15 theaters listed twice were merged and 30 screen widths with a missing digit were corrected. The MIT text is in `DATA-LICENSE.txt`.
-- Theater locations: Overture Maps Foundation places, release 2026-12-16. CDLA Permissive 2.0 (Meta, Microsoft and others) and Apache 2.0 (Copyright 2024 Foursquare Labs, Inc. All rights reserved). Matched by name, 15 landmarks placed by hand.
+- Theater locations: Overture Maps Foundation places, release 2026-12-16. CDLA Permissive 2.0 (Meta, Microsoft and others) and Apache 2.0 (Copyright 2024 Foursquare Labs, Inc. All rights reserved). Matched by name, 15 landmarks placed by hand. Four theaters in China (Beijing, Harbin, Jinan, Shenyang) were placed from OpenStreetMap buildings, © OpenStreetMap contributors, ODbL.
 - City centers: GeoNames, CC BY 4.0.
 - Map shapes: Natural Earth, public domain.
 - Leaflet 1.9.4, BSD 2-Clause. Archivo font, SIL Open Font License.
