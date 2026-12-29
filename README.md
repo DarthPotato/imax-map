@@ -1,5 +1,7 @@
 # Real IMAX or LieMAX
 
+Live at https://imax.yilmazk.com/ once GitHub Pages is on.
+
 A world map of IMAX theaters that says which ones show the full tall 1.43 picture. Plain HTML, CSS and JavaScript, no build step. Serve the folder with any static server, for example `python3 -m http.server`.
 
 - `data/theaters.json`: first record is a summary, then one theater per line. `a: 1` means the marker is at the city center.
