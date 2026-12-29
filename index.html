@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Real IMAX or LieMAX</title>
+<meta name="description" content="Every IMAX theater we could list, on one map: which show the full tall picture, and which are LieMAX.">
+<meta property="og:title" content="Real IMAX or LieMAX">
+<meta property="og:description" content="Every IMAX theater we could list, on one map: which show the full tall picture, and which are LieMAX.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='1' width='10' height='14' rx='1' fill='%23d6003c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <div id="mapwrap">
+    <div id="map" aria-label="Map of IMAX theaters"></div>
+    <p id="loading" role="status">Loading the map</p>
+    <button id="grow" type="button" aria-pressed="false">Bigger map</button>
+  </div>
+  <section id="panel" aria-label="Theaters">
+    <div id="browse">
+      <header>
+        <h1><span class="tall">Real IMAX</span> <span class="wide">or LieMAX?</span></h1>
+        <button id="openguide" type="button">What’s the difference?</button>
+      </header>
+      <form id="find" role="search">
+        <label for="q" class="sr">Search by theater, city or country</label>
+        <input id="q" type="search" placeholder="Theater, city or country" autocomplete="off" spellcheck="false">
+        <button id="near" type="button">Near me</button>
+      </form>
+      <p id="msg" role="status" hidden></p>
+      <div id="tiles" role="group" aria-label="Filter by picture"></div>
+      <div id="chips" role="group" aria-label="Filter by projector"></div>
+      <div id="bar"><p id="count" role="status"></p><button id="clear" type="button" hidden>Clear filters</button></div>
+      <ol id="list"></ol>
+      <button id="more" type="button" hidden>Show more</button>
+      <footer>
+        <p>Hollow markers sit at the city center because no open map data had the exact spot. Check with the theater before you travel.</p>
+        <p>Not affiliated with IMAX Corporation. <button type="button" class="link" id="openguide2">Rule and sources</button></p>
+      </footer>
+    </div>
+    <article id="detail" hidden tabindex="-1"></article>
+  </section>
+</main>
+<dialog id="guide" aria-labelledby="gt">
+  <button id="closeguide" type="button" aria-label="Close the guide">Close</button>
+  <div class="gbody">
+    <h2 id="gt">It comes down to the shape of the picture</h2>
+    <p class="lead">The original IMAX picture is unusually tall: 1.43 wide for every 1 high. Most theaters with the IMAX name today stop at 1.90 wide, so on a movie shot for the tall frame you lose about a quarter of the picture.</p>
+    <figure id="compare"></figure>
+    <h3>The rule this map uses</h3>
+    <p>LieMAX is fan slang, and people draw the line in different places. Here a theater counts as real if it can show the full 1.43 picture on a 1.43 screen.</p>
+    <dl id="rule"></dl>
+    <p>By that rule a sharp new laser theater is still LieMAX. It can look great. It just isn’t the tall picture. Only some movies are made with tall scenes, so for the rest you aren’t missing any of the frame.</p>
+    <h3>The formats</h3>
+    <div id="formats"></div>
+    <h3>Where this comes from</h3>
+    <ul id="sources">
+      <li><b>Theaters, projectors and screens:</b> the <a href="https://github.com/r-imax/imaxguide">r/IMAX theater database</a>, kept by volunteers, copied <span id="synced"></span>. MIT license, © Anthony Lavado and imaxguide contributors.</li>
+      <li><b>Exact locations:</b> <a href="https://docs.overturemaps.org/attribution">Overture Maps</a> places, with data from Meta, Microsoft, Foursquare and others, matched by name. CDLA Permissive 2.0 and Apache 2.0.</li>
+      <li><b>City centers:</b> <a href="https://www.geonames.org">GeoNames</a>, CC BY 4.0.</li>
+      <li><b>Map shapes:</b> <a href="https://www.naturalearthdata.com">Natural Earth</a>, public domain. Drawn with <a href="https://leafletjs.com">Leaflet</a>.</li>
+      <li><b>Format facts:</b> <a href="https://en.wikipedia.org/wiki/IMAX">Wikipedia</a>, <a href="https://whatisimax.com/formats/">What Is IMAX</a> and <a href="https://engadget.com/2244674/how-to-tell-difference-imax-liemax/">Engadget</a>.</li>
+    </ul>
+    <p id="fixes"></p>
+  </div>
+</dialog>
+<script src="vendor/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
