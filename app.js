@@ -234,9 +234,16 @@ function guide() {
   <g font-size="19"><text x="358" y="${full / 2 + 22}">real</text><text x="448" y="${full / 2 + 22}">LieMAX</text></g></svg>
   <figcaption>Two pictures of the same width. The red strips at the top and bottom are what a 1.90 theater leaves out, about 25% of the tall frame.</figcaption>`;
   $('rule').innerHTML = Object.keys(V).map(v => `<div>${shape(v)}<dt>${V[v].name}</dt><dd>${V[v].rule}</dd></div>`).join('');
+  const lie = T.filter(t => t.v === 'lie'), top = t => ['gt', 'laser', 'xenon'].find(p => t.p.includes(p));
+  if ($('rank')) $('rank').innerHTML = [
+    ['gt', 'GT laser on a wide screen', 'Two 4K laser projectors, the same system the real ones use. Only the screen holds it back.'],
+    ['laser', 'Laser', 'One 4K laser projector. Brighter and sharper than xenon.'],
+    ['xenon', 'Xenon', 'Two older 2K projectors lit by lamps. The most common kind.']
+  ].map(([p, name, say]) => `<li><b>${name}</b><span>${say}</span><small>${lie.filter(t => top(t) === p).length.toLocaleString()} theaters</small></li>`).join('');
+  const cut = lie.filter(t => t.p.includes('film')).map(t => esc(t.n.replace(/ IMAX$/, '')));
   const med = f => { const a = T.filter(t => t.w && t.h && f(t)), m = k => a.map(t => t[k]).sort((x, y) => x - y)[a.length >> 1]; return {w: m('w'), h: m('h')}; };
   const F = [
-    ['70mm film', 'film', {...med(t => t.p.includes('film') && t.v !== 'dome' && t.st === '1.43 tall'), v: 'real'}, 'The original. The film runs sideways through the projector, and each frame is 15 holes long and roughly nine times the size of a regular 35mm frame. That’s why it’s also called 15/70. It fills the full 1.43 screen.', 'Look for “IMAX 70mm” in the showtime. The same theater often runs digital on other days.'],
+    ['70mm film', 'film', {...med(t => t.p.includes('film') && t.v !== 'dome' && t.st === '1.43 tall'), v: 'real'}, 'The original. The film runs sideways through the projector, and each frame is 15 holes long and roughly nine times the size of a regular 35mm frame. That’s why it’s also called 15/70. It fills a full 1.43 screen.' + (cut.length ? ` On a wide 1.90 screen the top and bottom get cropped, as at ${cut.slice(0, 3).join(' and ')}.` : ''), 'Look for “IMAX 70mm” in the showtime. The same theater often runs digital on other days.'],
     ['GT laser', 'gt', {...med(t => t.p.includes('gt') && t.v === 'real'), v: 'real'}, 'Two 4K laser projectors working together, first installed in December 2014. It’s the only digital IMAX system that can fill a flat 1.43 screen.', 'A “with Laser” label doesn’t tell you which laser it is. Some GT projectors also sit in front of wide 1.90 screens, and those count as LieMAX here.'],
     ['Laser', 'laser', {...med(t => t.v === 'lie' && t.p.includes('laser')), v: 'lie'}, 'One 4K laser projector, made for regular multiplexes from 2018. Fans call it CoLa, for commercial laser. A cheaper version called XT came in 2021. Both stop at 1.90.', 'It’s brighter and sharper than xenon, and it’s what most “IMAX with Laser” signs mean.'],
     ['Xenon', 'xenon', {...med(t => t.v === 'lie' && t.p.includes('xenon')), v: 'lie'}, 'Two 2K projectors lit by xenon lamps, from 2008. This system put IMAX into ordinary multiplexes, and the LieMAX nickname took off a year later when fans noticed how much smaller the screens were.', 'If the listing says plain “IMAX” with no mention of laser or 70mm, it’s probably this.'],

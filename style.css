@@ -98,6 +98,11 @@ dialog::backdrop{background:#170f1a99}
 #rule{display:grid;gap:8px;margin-top:16px}
 #rule div{display:grid;grid-template-columns:56px 150px minmax(0,1fr);gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--rule)}
 #rule svg{width:54px;height:40px}#rule dt{color:var(--ink);font-weight:700}
+#rank{list-style:none;counter-reset:r;margin-top:16px}
+#rank li{counter-increment:r;display:grid;grid-template-columns:34px minmax(0,1fr) auto;column-gap:14px;align-items:baseline;padding:12px 0;border-top:1px solid var(--rule)}
+#rank li::before{content:counter(r);grid-row:1/3;font-size:30px;line-height:1;font-stretch:80%;font-weight:800;color:var(--lie)}
+#rank span{grid-column:2/4}#rank small{grid-column:3;grid-row:1;font-size:15px;color:var(--soft)}
+.gbody>ol+p{margin-top:14px}
 #formats section{display:grid;grid-template-columns:210px minmax(0,1fr);gap:24px;align-items:center;padding:22px 0;border-top:1px solid var(--rule)}
 #formats svg{width:100%;height:auto;display:block}
 #formats h4{margin:0 0 6px;font-size:20px;font-weight:750;line-height:1.2}
