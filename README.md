@@ -2,6 +2,8 @@
 
 Live at https://imax.yilmazk.com/
 
+If you make your own version, by hand or with an AI tool, put a visible link back to https://imax.yilmazk.com on your page.
+
 A world map of IMAX theaters that says which ones show the full tall 1.43 picture. Plain HTML, CSS and JavaScript, no build step. Serve the folder with any static server, for example `python3 -m http.server`.
 
 - `data/theaters.json`: first record is a summary, then one theater per line. `a: 1` means the marker is at the city center.
@@ -25,9 +27,7 @@ A world map of IMAX theaters that says which ones show the full tall 1.43 pictur
 
 ## License
 
-My code is [MIT](LICENSE). Use it however you want, just keep the copyright notice.
-
-If you make your own version, please put a visible link back to https://imax.yilmazk.com on your page. It's a request, not a rule, but I'd appreciate it.
+My code is [MIT](LICENSE), so keep the copyright notice in any copy. For the link back, see the top of this page.
 
 The MIT license here doesn't cover the theater and map data, Leaflet or the Archivo font. Those keep their own licenses, listed under Credits.
 
