@@ -23,4 +23,12 @@ A world map of IMAX theaters that says which ones show the full tall 1.43 pictur
 - Leaflet 1.9.4, BSD 2-Clause. Archivo font, SIL Open Font License.
 - Street tiles, where shown: © OpenStreetMap contributors.
 
+## License
+
+My code is [MIT](LICENSE). Use it however you want, just keep the copyright notice.
+
+If you make your own version, please put a visible link back to https://imax.yilmazk.com on your page. It's a request, not a rule, but I'd appreciate it.
+
+The MIT license here doesn't cover the theater and map data, Leaflet or the Archivo font. Those keep their own licenses, listed under Credits.
+
 Not affiliated with IMAX Corporation.
