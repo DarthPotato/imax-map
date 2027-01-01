@@ -3,7 +3,7 @@
 :root{color-scheme:light dark;
 --sea:light-dark(#fbf7fa,#140c17);--land:light-dark(#e8dae4,#33253a);--edge:light-dark(#fbf7fa,#140c17);--line:light-dark(#d3c0ce,#4a3852);
 --bg:light-dark(#fff,#211725);--ink:light-dark(#230f26,#f7edf5);--soft:light-dark(#6a5870,#b9a6c0);--rule:light-dark(#e6dbe4,#43334a);--fill:light-dark(#f6eff4,#2f2235);
---real:light-dark(#d6003c,#ff4775);--part:light-dark(#b86a00,#ffae3d);--lie:light-dark(#4f3a5c,#cbbbd6);--dome:light-dark(#0072b5,#5cbcff);--on:light-dark(#fff,#1c0d1f)}
+--real:light-dark(#d6003c,#ff4775);--part:light-dark(#a95f00,#ffae3d);--lie:light-dark(#4f3a5c,#cbbbd6);--dome:light-dark(#0072b5,#5cbcff);--on:light-dark(#fff,#1c0d1f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}

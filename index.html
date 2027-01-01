@@ -14,19 +14,21 @@
 <meta property="og:image" content="https://imax.yilmazk.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Real IMAX or LieMAX? 1,861 theaters worldwide on one map. A full tall red screen above a shorter LieMAX screen.">
+<meta property="og:image:alt" content="Real IMAX or LieMAX? 1,860 theaters worldwide on one map. A full tall red screen above a shorter LieMAX screen.">
 <meta property="og:site_name" content="Real IMAX or LieMAX">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ff4775">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='1' width='10' height='14' rx='1' fill='%23d6003c'/%3E%3C/svg%3E">
+<link rel="preload" href="data/theaters.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="vendor/leaflet.css">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Real IMAX or LieMAX", "url": "https://imax.yilmazk.com/", "description": "Every IMAX theater we could list, on one map: which show the full tall picture, and which are LieMAX.", "author": {"@type": "Person", "@id": "https://yilmazk.com/#person", "name": "Yilmaz Kasapoglu", "url": "https://yilmazk.com/", "sameAs": ["https://www.linkedin.com/in/yilmaz-k-071170245/", "https://github.com/DarthPotato"]}}</script>
 </head>
 <body>
+<noscript><p style="padding:20px">This map needs JavaScript. Turn it on and reload the page.</p></noscript>
 <main id="app">
   <div id="mapwrap">
-    <div id="map" aria-label="Map of IMAX theaters"></div>
+    <div id="map" role="region" aria-label="Map of IMAX theaters. The same theaters are in the list."></div>
     <p id="key"><svg viewBox="0 0 16 12" aria-hidden="true"><rect x="1" y="1" width="14" height="10" fill="currentColor"/></svg>Filled: exact spot<br><svg viewBox="0 0 16 12" aria-hidden="true"><rect x="2" y="2" width="12" height="8" fill="none" stroke="currentColor" stroke-width="2"/></svg>Hollow: city center only</p>
     <p id="loading" role="status">Loading the map</p>
     <button id="grow" type="button" aria-pressed="false">Bigger map</button>
@@ -76,7 +78,7 @@
     <h3>Where this comes from</h3>
     <ul id="sources">
       <li><b>Theaters, projectors and screens:</b> the <a href="https://github.com/r-imax/imaxguide">r/IMAX theater database</a>, kept by volunteers, copied <span id="synced"></span>. MIT license, © Anthony Lavado and imaxguide contributors.</li>
-      <li><b>Exact locations:</b> <a href="https://docs.overturemaps.org/attribution">Overture Maps</a> places, with data from Meta, Microsoft, Foursquare and others, matched by name. Some China points were converted from GCJ-02 to WGS-84. CDLA Permissive 2.0 and Apache 2.0. About 450, most of them malls in China, come from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, ODbL, © OpenStreetMap contributors.</li>
+      <li><b>Exact locations:</b> <a href="https://docs.overturemaps.org/attribution">Overture Maps</a> places, with data from Meta, Microsoft, Foursquare and others, matched by name. Some China points were converted from GCJ-02 to WGS-84. CDLA Permissive 2.0 and Apache 2.0. About 480, most of them malls in China, come from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, ODbL, © OpenStreetMap contributors.</li>
       <li><b>City centers:</b> <a href="https://www.geonames.org">GeoNames</a>, CC BY 4.0.</li>
       <li><b>Map shapes:</b> <a href="https://www.naturalearthdata.com">Natural Earth</a>, public domain. Drawn with <a href="https://leafletjs.com">Leaflet</a>.</li>
       <li><b>Format facts:</b> <a href="https://en.wikipedia.org/wiki/IMAX">Wikipedia</a>, <a href="https://whatisimax.com/formats/">What Is IMAX</a> and <a href="https://engadget.com/2244674/how-to-tell-difference-imax-liemax/">Engadget</a>.</li>
@@ -85,6 +87,6 @@
   </div>
 </dialog>
 <script src="vendor/leaflet.js"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

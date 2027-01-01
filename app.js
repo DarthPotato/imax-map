@@ -13,6 +13,10 @@ const V = {
   lie: {name: 'LieMAX', color: '--lie', w: '125%', say: 'The picture stops at 1.90, so movies made for the tall frame are cropped.', rule: 'The picture never gets taller than 1.90. Some have a big old 1.43 screen that is no longer filled.'},
   dome: {name: 'Dome', color: '--dome', w: '90%', say: 'A tilted dome screen that wraps around you, mostly for museum films.', rule: 'A curved screen that wraps around the seats. It’s an original IMAX format, but not a flat movie screen, so it gets its own label.'}
 };
+// The source abbreviates these, but people type the full name.
+const REGION = {US: {AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware', DC: 'District of Columbia', FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', IA: 'Iowa', KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine', MD: 'Maryland', MA: 'Massachusetts', MI: 'Michigan', MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri', MT: 'Montana', NE: 'Nebraska', NV: 'Nevada', NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico', NY: 'New York', NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio', OK: 'Oklahoma', OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina', SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VT: 'Vermont', VA: 'Virginia', WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming'},
+  CA: {AB: 'Alberta', BC: 'British Columbia', MB: 'Manitoba', NB: 'New Brunswick', NL: 'Newfoundland and Labrador', NS: 'Nova Scotia', ON: 'Ontario', PE: 'Prince Edward Island', QC: 'Quebec', SK: 'Saskatchewan'},
+  AU: {ACT: 'Australian Capital Territory', NSW: 'New South Wales', NT: 'Northern Territory', QLD: 'Queensland', SA: 'South Australia', TAS: 'Tasmania', VIC: 'Victoria', WA: 'Western Australia'}};
 const P = {film: '70mm film', gt: 'GT laser', laser: 'Laser', xenon: 'Xenon'};
 
 const shape = (v, hollow) => {
@@ -41,7 +45,7 @@ const best = (a, b) => order[a.v] - order[b.v] || (b.w || 0) * (b.h || b.w || 0)
 function passes(t, skip) {
   if (skip !== 'v' && state.v.size && !state.v.has(t.v)) return false;
   if (skip !== 'p' && state.p.size && !t.p.some(x => state.p.has(x))) return false;
-  if (countries.has(state.q)) return t.fk === state.q; // "spain" shouldn't bring up Port of Spain
+  if (countries.has(state.q) && state.q !== 'georgia') return t.fk === state.q; // "spain" shouldn't bring up Port of Spain, but Georgia is a state too
   return !state.q || state.q.split(' ').every(w => t.s.includes(' ' + w));
 }
 
@@ -101,7 +105,8 @@ function nearestReal(t) {
   return b && [b, bd];
 }
 
-function detail(t, move) {
+function detail(t, move, fromHistory) {
+  const was = state.sel;
   state.sel = t;
   const v = V[t.v], gap = shortfall(t);
   let say = v.say;
@@ -126,13 +131,18 @@ function detail(t, move) {
   ${t.a && !/cruise/.test(t.z || '') ? '<p class="note">The marker is at the city center. We couldn’t confirm the exact spot.</p>' : ''}
   <div class="go"><a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Find in Google Maps</a>${t.u ? `<a href="${esc(t.u)}" target="_blank" rel="noopener">Showtimes on imax.com</a>` : ''}</div>`;
   $('browse').hidden = true; $('detail').hidden = false; $('panel').scrollTop = 0; $('detail').focus({preventScroll: true});
-  try { history.replaceState(null, '', '#' + t.i); } catch {}
+  // Opening a theater adds one history step, so the phone's Back button closes it instead of leaving the site.
+  if (!fromHistory) try { const link = !was && location.hash.length > 1; history[was || link ? 'replaceState' : 'pushState'](was ? history.state : link ? null : {list: 1}, '', '#' + t.i); } catch {}
+  document.title = `${t.n}, ${t.c || t.k}: ${v.name}`;
   if (move) map.flyTo([t.y, t.x], Math.max(map.getZoom(), close()), {duration: .8, animate: !reduce});
   drawPins();
 }
-function closeDetail() {
+function closeDetail(fromHistory) {
+  const t = state.sel; if (!t) return;
   state.sel = null; $('detail').hidden = true; $('browse').hidden = false;
-  try { history.replaceState(null, '', location.pathname + location.search); } catch {}
+  document.title = title;
+  if (fromHistory !== true) try { if (history.state?.list) history.back(); else history.replaceState(null, '', location.pathname + location.search); } catch {}
+  ($('list').querySelector(`[data-t="${t.i}"]`) || $('openguide')).focus({preventScroll: true});
   $('panel').scrollTop = listTop; drawPins(); home();
 }
 // Back to the full map, or to the search results or the area around you.
@@ -142,8 +152,9 @@ function home() {
   const b = near || (state.q && hits.length ? hits.map(t => [t.y, t.x]) : null);
   map.fitBounds(b ? L.latLngBounds(b).pad(.2) : WORLD, {maxZoom: close(), animate: !reduce});
 }
+const title = document.title;
 let listTop = 0;
-const open = (i, move) => { const t = T.find(x => x.i === i); if (!t) return; if (!$('browse').hidden) listTop = $('panel').scrollTop; detail(t, move); };
+const open = (i, move, fromHistory) => { const t = T.find(x => x.i === i); if (!t) return; if (!$('browse').hidden) listTop = $('panel').scrollTop; detail(t, move, fromHistory); };
 
 // Map
 const Pin = L.CircleMarker.extend({
@@ -159,6 +170,7 @@ const Pin = L.CircleMarker.extend({
     if (o.on) { c.beginPath(); c.arc(p.x, p.y, s * 2, 0, 7); c.lineWidth = 3; c.strokeStyle = o.ink; c.stroke(); }
   }
 });
+let linked = null; // the theater a direct link opened, until the street map is ready to zoom into
 let pins, pinCanvas, base, labels, places = [], tiles = false;
 // Without street tiles there is nothing to see up close, so stay further out.
 const close = () => tiles ? 12 : 7;
@@ -173,7 +185,9 @@ function drawPins() {
   if (state.sel && !list.includes(state.sel)) list.push(state.sel);
   for (const t of list) new Pin([t.y, t.x], {renderer: pinCanvas, radius: radius(t), t, color: col[t.v], hole, halo, ink, on: t === state.sel}).addTo(pins);
 }
-function drawBase(w) {
+let world = null;
+function drawBase() {
+  const w = world; if (!w) return;
   const land = css('--land'), edge = css('--edge'), line = css('--line'), sea = css('--sea');
   base.clearLayers();
   const flip = r => r.map(c => [c[1], c[0]]), renderer = L.canvas({pane: 'base', padding: .4}), o = {renderer, interactive: false, smoothFactor: .7};
@@ -195,7 +209,7 @@ function drawLabels() {
     if (used.length > 40) break;
   }
 }
-function startMap(w) {
+function startMap() {
   map = L.map('map', {zoomSnap: .5, minZoom: .5, maxZoom: 9, zoomControl: false, worldCopyJump: false, maxBounds: [[-70, -215], [86, 215]], maxBoundsViscosity: .8, attributionControl: true});
   map.attributionControl.setPrefix(false).addAttribution('r/IMAX, Overture, GeoNames, Natural Earth');
   L.control.zoom({position: 'bottomleft'}).addTo(map);
@@ -203,7 +217,6 @@ function startMap(w) {
   base = L.layerGroup().addTo(map); labels = L.layerGroup().addTo(map); pins = L.featureGroup().addTo(map);
   pinCanvas = L.canvas({pane: 'pins', padding: .3, tolerance: matchMedia('(pointer:coarse)').matches ? 9 : 3});
   map.fitBounds(WORLD, {animate: false});
-  drawBase(w); places = w.places;
   map.on('zoomend', drawPins).on('moveend', drawLabels);
   // One handler for every tap: the nearest marker under the finger, or empty map, which closes the open theater.
   const reach = matchMedia('(pointer:coarse)').matches ? 16 : 5;
@@ -214,12 +227,12 @@ function startMap(w) {
   });
   const tip = L.tooltip({direction: 'top', offset: [0, -8]});
   if (matchMedia('(hover:hover)').matches) pins.on('mouseover', e => { const t = e.layer.options.t; tip.setLatLng([t.y, t.x]).setContent(`${esc(t.n)}<br>${V[t.v].name}`).addTo(map); }).on('mouseout', () => tip.remove());
-  matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => { drawBase(w); drawPins(); });
-  new MutationObserver(() => { drawBase(w); drawPins(); }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+  matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => { drawBase(); drawPins(); });
+  new MutationObserver(() => { drawBase(); drawPins(); }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
   new ResizeObserver(() => map.invalidateSize()).observe($('mapwrap'));
   // Street tiles when zoomed in, only where the page is allowed to load them.
   const url = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', probe = new Image;
-  probe.onload = () => { tiles = true; map.setMaxZoom(17); L.tileLayer(url, {minZoom: 8, maxZoom: 17, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map); drawLabels(); };
+  probe.onload = () => { tiles = true; map.setMaxZoom(17); if (linked && linked === state.sel) map.setView([linked.y, linked.x], close(), {animate: false}); L.tileLayer(url, {minZoom: 8, maxZoom: 17, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map); drawLabels(); };
   probe.src = 'https://tile.openstreetmap.org/0/0/0.png';
 }
 
@@ -282,13 +295,18 @@ $('openguide').onclick = showGuide; $('openguide2').onclick = showGuide;
 $('closeguide').onclick = () => $('guide').close();
 $('guide').onclick = e => { if (e.target === $('guide')) $('guide').close(); };
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('detail').hidden && !$('guide').open) closeDetail(); });
-addEventListener('hashchange', () => { const i = location.hash.slice(1); if (i && i !== state.sel?.i) open(i, true); });
+const follow = () => { const i = location.hash.slice(1); if (!i) closeDetail(true); else if (i !== state.sel?.i) open(i, true, true); };
+addEventListener('popstate', follow); addEventListener('hashchange', follow);
 
 const get = u => fetch(u).then(r => { if (!r.ok) throw Error(r.status); return r.json(); });
-Promise.all([get('data/world.json'), get('data/theaters.json')]).then(([w, d]) => {
+const failed = e => { $('loading').textContent = 'The map data didn’t load. Reload the page to try again.'; console.error(e); };
+// The theater list is much smaller than the map shapes, so it goes up first.
+const shapes = get('data/world.json'); shapes.catch(() => {});
+get('data/theaters.json').then(d => {
   sync = d[0]; T = d.slice(1);
-  for (const t of T) { t.p ||= []; countries.add(t.fk = fold(t.k)); t.s = ' ' + fold([t.o, t.c, t.r, t.k, t.kk, t.cc].filter(Boolean).join(' ')); }
-  startMap(w); $('loading').remove(); render(); guide();
-  if (location.hash.length > 1) open(location.hash.slice(1), true);
-}).catch(e => { $('loading').textContent = 'The map data didn’t load. Reload the page to try again.'; console.error(e); });
+  for (const t of T) { t.p ||= []; countries.add(t.fk = fold(t.k)); t.s = ' ' + fold([t.o, t.c, t.r, REGION[t.cc]?.[t.r], t.k, t.kk, t.cc].filter(Boolean).join(' ')); }
+  startMap(); render(); guide();
+  if (location.hash.length > 1) { open(location.hash.slice(1), true); linked = state.sel; }
+  return shapes;
+}).then(w => { world = w; places = w.places; drawBase(); drawLabels(); $('loading').remove(); }).catch(failed);
 }

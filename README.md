@@ -18,8 +18,8 @@ A world map of IMAX theaters that says which ones show the full tall 1.43 pictur
 
 ## Credits
 
-- Theater data: [r-imax/imaxguide](https://github.com/r-imax/imaxguide), MIT License, Copyright (c) 2024-2026 Anthony Lavado and imaxguide contributors. Changes: 15 theaters listed twice were merged and 30 screen widths with a missing digit were corrected. The MIT text is in `DATA-LICENSE.txt`.
-- Theater locations: Overture Maps Foundation places, release 2026-12-16. CDLA Permissive 2.0 (Meta, Microsoft and others) and Apache 2.0 (Copyright 2024 Foursquare Labs, Inc. All rights reserved). Matched by name, some by the mall they are in, and a few landmarks placed by hand. Points in China from sources other than Meta were converted from GCJ-02 to WGS-84. About 450 points, most of them malls in China, come from OpenStreetMap, © OpenStreetMap contributors, ODbL.
+- Theater data: [r-imax/imaxguide](https://github.com/r-imax/imaxguide), MIT License, Copyright (c) 2024-2026 Anthony Lavado and imaxguide contributors. Changes: 16 theaters listed twice were merged and 30 screen widths with a missing digit were corrected. The MIT text is in `DATA-LICENSE.txt`.
+- Theater locations: Overture Maps Foundation places, release 2026-12-16. CDLA Permissive 2.0 (Meta, Microsoft and others) and Apache 2.0 (Copyright 2024 Foursquare Labs, Inc. All rights reserved). Matched by name, some by the mall they are in, and a few landmarks placed by hand. Points in China from sources other than Meta were converted from GCJ-02 to WGS-84. About 480 points, most of them malls in China, come from OpenStreetMap, © OpenStreetMap contributors, ODbL.
 - City centers: GeoNames, CC BY 4.0.
 - Map shapes: Natural Earth, public domain.
 - Leaflet 1.9.4, BSD 2-Clause. Archivo font, SIL Open Font License.
